@@ -8,15 +8,21 @@
 
 _Application.class_
 ```
-ApplicationComponent = DaggerApplicationComponent.builder()
+applicationComponent = DaggerApplicationComponent.builder()
                        .applicationModule(new ApplicationModule(this))
                        .build();
 ```
 
 _Activity.class_
 ```
-ActivityComponent = DaggerActivityComponent.builder()
+activityComponent = DaggerActivityComponent.builder()
                     .applicationComponent(getApplicationComponent())
                     .activityModule(new ActivityModule(this))
                     .build();
 ```
+
+Finally in the class that needs the component:
+```
+activityComponent.inject(this);
+```
+
